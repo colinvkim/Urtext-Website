@@ -1,0 +1,103 @@
+---
+import theoDark from '../assets/theo-dark.webp';
+import theoLight from '../assets/theo-light.webp';
+import Drifted from '../components/Drifted.astro';
+import Emoji from '../components/Emoji.astro';
+import Exchange from '../components/Exchange.astro';
+import FirstText from '../components/FirstText.astro';
+import Get from '../components/Get.astro';
+import GroupTalk from '../components/GroupTalk.astro';
+import Hero from '../components/Hero.astro';
+import Months from '../components/Months.astro';
+import Punchcard from '../components/Punchcard.astro';
+import Stays from '../components/Stays.astro';
+import Streak from '../components/Streak.astro';
+import Window from '../components/Window.astro';
+import WordCount from '../components/WordCount.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+
+const app = {
+	'@context': 'https://schema.org',
+	'@type': 'SoftwareApplication',
+	name: site.name,
+	description: site.description,
+	url: Astro.site,
+	operatingSystem: site.requirement,
+	applicationCategory: 'UtilitiesApplication',
+	offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+	author: { '@type': 'Person', name: 'Colin Kim' },
+};
+---
+
+<Base>
+	<script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(app)} />
+
+	<Hero />
+
+	<Exchange id="over-time" question="Was it always Maya?">
+		<p class="bubble say arrive">
+			No. It was mostly Theo in 2023 and Sam in 2024. Maya took over in April 2025, and Mom won August.
+		</p>
+		<Months />
+	</Exchange>
+
+	<Exchange id="drifted" question="Who have I lost touch with?">
+		<Drifted />
+	</Exchange>
+
+	<Exchange id="first" question="Do I always text first?">
+		<FirstText />
+		<div class="page arrive">
+			<Window
+				light={theoLight}
+				dark={theoDark}
+				panel="dawn"
+				alt="Theo’s page in Urtext: 2,453 messages this year, a chart by week, and a How You Talk card showing that you start 78% of conversations."
+			/>
+			<p class="label">Every person and group gets a page like this.</p>
+		</div>
+	</Exchange>
+
+	<Exchange id="when" question="When am I texting the most?">
+		<p class="bubble say arrive">Thursdays at 9 PM.</p>
+		<Punchcard />
+	</Exchange>
+
+	<Exchange id="streak" question="What’s my longest streak?">
+		<Streak />
+	</Exchange>
+
+	<Exchange id="group" question={"Who won’t stop talking\nin the group chat?"}>
+		<p class="bubble say arrive">Dani, with 38% of everything in Lake House. Dani also replies fastest, usually within 2 minutes.</p>
+		<GroupTalk />
+	</Exchange>
+
+	<Exchange id="words" question={"How many times\nhave we said “haha”?"}>
+		<WordCount />
+	</Exchange>
+
+	<Exchange id="emoji" question="And my top emoji?">
+		<Emoji />
+	</Exchange>
+
+	<Exchange id="private" question="Does any of this leave my Mac?">
+		<Stays />
+	</Exchange>
+
+	<Exchange id="get" question="OK, how do I get it?">
+		<Get />
+	</Exchange>
+</Base>
+
+<style>
+	.page {
+		width: 100%;
+		margin-top: clamp(2.5rem, 6vw, 4.5rem);
+	}
+
+	.page .label {
+		margin-top: 1.5rem;
+		text-align: center;
+	}
+</style>

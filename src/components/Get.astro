@@ -1,0 +1,80 @@
+---
+import { Download } from '@lucide/astro';
+import { Image } from 'astro:assets';
+import icon from '../assets/icon.png';
+import { site } from '../site';
+import GitHubMark from './GitHubMark.astro';
+---
+
+<div class="bubble card tail arrive">
+	<Image src={icon} alt="" width={200} height={200} densities={[1, 2]} class="icon" />
+	<div>
+		<ol>
+			<li>Download Urtext and open it.</li>
+			<li>Click <b>Allow Access</b> so it can read your Messages folder.</li>
+			<li>Choose whether to show names and photos from Contacts.</li>
+		</ol>
+		<div class="actions">
+			<a class="button" href={site.download}><Download size={20} aria-hidden="true" /> Download for Mac</a>
+			<a class="button quiet" href={site.repo}><GitHubMark /> GitHub</a>
+		</div>
+		<p class="label">Free and open source. Requires {site.requirement}.</p>
+	</div>
+</div>
+
+<style>
+	.card {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		gap: clamp(1rem, 3vw, 2.25rem);
+		padding-right: clamp(1.5rem, 5vw, 3.5rem);
+	}
+
+	.icon {
+		width: clamp(7rem, 17vw, 12.5rem);
+		height: auto;
+	}
+
+	ol {
+		display: grid;
+		gap: 0.35rem;
+		padding-left: 1.4em;
+		font-size: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
+		line-height: 1.38;
+	}
+
+	li::marker {
+		color: var(--tint);
+		font-family: var(--count);
+	}
+
+	b {
+		font-weight: 600;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin: 1.75rem 0 0.9rem;
+	}
+
+	.actions .quiet {
+		background: var(--well);
+	}
+
+	.actions .quiet:hover {
+		background: var(--track);
+	}
+
+	@media (max-width: 40rem) {
+		.card {
+			grid-template-columns: 1fr;
+		}
+
+		.icon {
+			margin: -0.5rem;
+		}
+	}
+</style>
