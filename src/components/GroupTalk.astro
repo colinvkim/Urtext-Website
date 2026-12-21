@@ -17,7 +17,7 @@ const most = participants[0].count;
 					{key === 'you' ? 'You' : person(key).name}
 				</span>
 				<span class="bar" style={`--length:${((total / most) * 100).toFixed(1)}%`} />
-				<span class="count">{count(total)}</span>
+				<span class="count level">{count(total)}</span>
 			</li>
 		))
 	}
