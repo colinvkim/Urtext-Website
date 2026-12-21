@@ -1,6 +1,8 @@
 ---
 import { Download } from '@lucide/astro';
+import overviewDarkPhone from '../assets/overview-dark-phone.png';
 import overviewDark from '../assets/overview-dark.png';
+import overviewLightPhone from '../assets/overview-light-phone.png';
 import overviewLight from '../assets/overview-light.png';
 import sample from '../data/sample.json';
 import { count, person } from '../data/people';
@@ -44,8 +46,10 @@ const [top] = sample.year.people;
 		<Window
 			light={overviewLight}
 			dark={overviewDark}
+			phoneLight={overviewLightPhone}
+			phoneDark={overviewDarkPhone}
 			eager
-			alt="The Urtext overview for 2026: 33,367 messages, up 31% on 2025, with a chart of messages by week and Maya Lindqvist at the top of the people list."
+			alt="The Urtext overview for 2026: 33,367 messages, up 31% on 2025, with a chart of messages by week and a list of highlights."
 		/>
 	</div>
 </div>

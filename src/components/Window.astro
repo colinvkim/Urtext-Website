@@ -2,18 +2,27 @@
 /**
  * A real Urtext window on a macOS wallpaper, in the reader's appearance.
  * The files are served as they are. At 1232 points wide they match a Retina display pixel for pixel.
+ * Phones get a narrower window with its sidebar closed, so there's room for what's in it.
  */
 interface Props {
 	light: ImageMetadata;
 	dark: ImageMetadata;
+	phoneLight: ImageMetadata;
+	phoneDark: ImageMetadata;
 	alt: string;
 	eager?: boolean;
 }
-const { light, dark, alt, eager = false } = Astro.props;
+const { light, dark, phoneLight, phoneDark, alt, eager = false } = Astro.props;
+
+const isDark = '(prefers-color-scheme: dark)';
+const isPhone = '(max-width: 36rem)';
+const phone = { width: phoneLight.width / 2, height: phoneLight.height / 2 };
 ---
 
 <picture>
-	<source media="(prefers-color-scheme: dark)" srcset={dark.src} />
+	<source media={`${isPhone} and ${isDark}`} srcset={phoneDark.src} {...phone} />
+	<source media={isPhone} srcset={phoneLight.src} {...phone} />
+	<source media={isDark} srcset={dark.src} />
 	<img
 		src={light.src}
 		alt={alt}
@@ -37,13 +46,5 @@ const { light, dark, alt, eager = false } = Astro.props;
 	img {
 		width: 100%;
 		height: auto;
-	}
-
-	/* On a phone the window keeps a readable size and runs off the edge. */
-	@media (max-width: 44rem) {
-		img {
-			width: 48rem;
-			max-width: none;
-		}
 	}
 </style>
