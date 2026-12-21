@@ -6,6 +6,7 @@
 import sample from '../data/sample.json';
 import { count } from '../data/people';
 
+/** How many sent emoji each one drawn stands for. */
 const each = 25;
 const emoji = sample.year.emoji.slice(0, 5);
 ---
@@ -26,7 +27,6 @@ const emoji = sample.year.emoji.slice(0, 5);
 			))
 		}
 	</ol>
-	<p class="label">One emoji for every {each} you sent this year.</p>
 </div>
 
 <style>
@@ -61,9 +61,5 @@ const emoji = sample.year.emoji.slice(0, 5);
 
 	li:not(:first-child) .count {
 		color: var(--muted);
-	}
-
-	.label {
-		margin-top: 1.5rem;
 	}
 </style>
