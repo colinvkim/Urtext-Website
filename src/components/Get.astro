@@ -6,72 +6,64 @@ import { site } from '../site';
 import GitHubMark from './GitHubMark.astro';
 ---
 
-<ol>
-	<li class="bubble say arrive">Download Urtext and open it.</li>
-	<li class="bubble say arrive">Click <b>Allow Access</b> so it can read your Messages folder.</li>
-	<li class="bubble say arrive">Choose whether to show names and photos from Contacts.</li>
-</ol>
-
-{/* Laid out like the card Messages shows for a link to an app. */}
-<div class="bubble tail arrive app">
-	<Image src={icon} alt="" width={240} height={240} densities={[1, 2]} />
-	<div class="name">
-		<b>{site.name}</b>
-		<p class="label">Requires {site.requirement}</p>
-	</div>
-	<div class="actions">
-		<a class="button" href={site.download}><Download size={20} aria-hidden="true" /> Download for Mac</a>
-		<a class="button quiet" href={site.repo}><GitHubMark /> GitHub</a>
+<div class="bubble card tail arrive">
+	<Image src={icon} alt="" width={240} height={240} densities={[1, 2]} class="icon" />
+	<div>
+		<ol>
+			<li>Download Urtext and open it.</li>
+			<li>Click <b>Allow Access</b> so it can read your Messages folder.</li>
+			<li>Choose whether to show names and photos from Contacts.</li>
+		</ol>
+		<div class="actions">
+			<a class="button" href={site.download}><Download size={20} aria-hidden="true" /> Download for Mac</a>
+			<a class="button quiet" href={site.repo}><GitHubMark /> GitHub</a>
+		</div>
+		<p class="label">Requires {site.requirement}.</p>
 	</div>
 </div>
 
 <style>
-	ol {
+	.card {
+		/* As round as the question above it, so its tail is as big too. */
+		--r: clamp(1.75rem, 1.1rem + 2.7vw, 3.25rem);
 		display: grid;
-		justify-items: start;
-		gap: 0.25rem;
-		padding: 0;
-		list-style: none;
-	}
-
-	b {
-		font-weight: 600;
-	}
-
-	.app {
-		--icon: 15rem;
-		display: grid;
-		grid-template-columns: auto auto;
-		gap: 1.5rem 2.25rem;
-		padding: 2rem;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		gap: clamp(1.25rem, 4vw, 3rem);
+		padding: clamp(1.5rem, 4vw, 3rem);
 	}
 
 	/* The icon file has a tenth of its width empty on every side. */
-	img {
-		grid-row: span 2;
+	.icon {
+		--icon: clamp(8rem, 20vw, 15rem);
 		width: var(--icon);
 		max-width: none;
 		height: auto;
 		margin: calc(var(--icon) * -0.1);
 	}
 
-	.name {
-		align-self: end;
-		text-wrap: balance;
+	ol {
+		display: grid;
+		gap: 0.35rem;
+		padding-left: 1.4em;
+		font-size: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
+		line-height: 1.38;
 	}
 
-	.app b {
-		display: block;
-		font-size: 3.5rem;
-		letter-spacing: -0.02em;
-		line-height: 1.1;
+	li::marker {
+		color: var(--link);
+		font-family: var(--count);
+	}
+
+	b {
+		font-weight: 600;
 	}
 
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		align-self: start;
-		gap: 0.5rem;
+		gap: 0.6rem;
+		margin: 1.75rem 0 0.9rem;
 	}
 
 	.actions .quiet {
@@ -82,33 +74,9 @@ import GitHubMark from './GitHubMark.astro';
 		background: var(--track);
 	}
 
-	@media (max-width: 44rem) {
-		.app {
-			--icon: 6.25rem;
-			grid-template-columns: auto 1fr;
-			gap: 1rem;
-			padding: 1rem;
-		}
-
-		img {
-			grid-row: auto;
-		}
-
-		.name {
-			align-self: center;
-		}
-
-		.app b {
-			font-size: 1.75rem;
-		}
-
-		.actions {
-			grid-column: 1 / -1;
-		}
-
-		.actions .button {
-			flex: 1 0 auto;
-			padding-inline: 0.8rem;
+	@media (max-width: 40rem) {
+		.card {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>
