@@ -142,7 +142,6 @@ a {
 	padding: 0.4em 0.75em;
 	font-size: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
 	line-height: 1.25;
-	text-wrap: pretty;
 }
 
 /* A big bubble is as round as the question above it, so its tail is as big too. */

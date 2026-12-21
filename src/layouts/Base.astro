@@ -54,6 +54,10 @@ const image = new URL('/og.png', Astro.site);
 		<main><slot /></main>
 		<Footer />
 		<script>
+			import { keepHugging } from '../scripts/hug';
+
+			keepHugging();
+
 			// Each message arrives once, when it scrolls into view.
 			const observer = new IntersectionObserver(
 				(entries) => {
