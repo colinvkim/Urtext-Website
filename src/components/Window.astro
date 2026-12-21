@@ -1,102 +1,49 @@
 ---
 /**
- * A real Urtext window, in the reader's appearance, on a soft panel.
- * The files are lossless and captured at 1120 points and 2x, the size they show at on a Mac, so no pixel is resampled.
+ * A real Urtext window on a macOS wallpaper, in the reader's appearance.
+ * The files are served as they are. At 1232 points wide they match a Retina display pixel for pixel.
  */
 interface Props {
 	light: ImageMetadata;
 	dark: ImageMetadata;
 	alt: string;
-	panel: 'sky' | 'dawn';
 	eager?: boolean;
 }
-const { light, dark, alt, panel, eager = false } = Astro.props;
+const { light, dark, alt, eager = false } = Astro.props;
 ---
 
-<div class:list={['panel', panel]}>
-	<svg viewBox="186 230 638 532" aria-hidden="true">
-		<path d="M200 420A190 190 0 0 1 390 230H634A190 190 0 0 1 824 420V476A190 190 0 0 1 634 666H400C330 726 250 758 186 762 216 722 200 666 200 476Z"></path>
-	</svg>
-	<picture>
-		<source media="(prefers-color-scheme: dark)" srcset={dark.src} />
-		<img
-			src={light.src}
-			alt={alt}
-			width={light.width / 2}
-			height={light.height / 2}
-			loading={eager ? 'eager' : 'lazy'}
-			decoding="async"
-		/>
-	</picture>
-</div>
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset={dark.src} />
+	<img
+		src={light.src}
+		alt={alt}
+		width={light.width / 2}
+		height={light.height / 2}
+		loading={eager ? 'eager' : 'lazy'}
+		decoding="async"
+	/>
+</picture>
 
 <style>
-	.panel {
-		--wide: min(100vw - 2.5rem, 80rem);
-		position: relative;
-		isolation: isolate;
+	picture {
+		--wide: min(100vw - 2.5rem, 77rem);
+		display: block;
 		overflow: hidden;
 		width: var(--wide);
 		margin-inline: calc(50% - var(--wide) / 2);
-		padding: clamp(1.25rem, 6.25vw, 5rem);
-		border-radius: clamp(1.5rem, 3vw, 2.5rem);
-		background: linear-gradient(135deg, var(--a), var(--b) 50%, var(--c));
-	}
-
-	.sky {
-		--a: light-dark(#b9e0ff, #0d3a6e);
-		--b: light-dark(#c6cffb, #20265f);
-		--c: light-dark(#f0cfe6, #45204f);
-	}
-
-	.dawn {
-		--a: light-dark(#ffe2b8, #55300f);
-		--b: light-dark(#fbd0cf, #4a1f35);
-		--c: light-dark(#cdd0fb, #212a63);
-	}
-
-	/* The bubble from the app icon, too big to fit. */
-	svg {
-		position: absolute;
-		z-index: -1;
-		top: -22%;
-		right: -20%;
-		width: 88%;
-		max-width: none;
-		fill: light-dark(rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.05));
-	}
-
-	.dawn svg {
-		top: auto;
-		right: auto;
-		bottom: -34%;
-		left: -18%;
+		border-radius: clamp(1.25rem, 2.6vw, 2rem);
 	}
 
 	img {
 		width: 100%;
 		height: auto;
-		/* macOS 26 rounds the window by 26 of its 1120 points. */
-		border-radius: 2.32% / 3.42%;
-		box-shadow:
-			0 0 0 0.5px light-dark(rgb(16 24 40 / 0.22), rgb(255 255 255 / 0.2)),
-			0 2rem 4rem -1rem light-dark(rgb(30 40 100 / 0.34), rgb(0 0 0 / 0.7)),
-			0 0.5rem 1.25rem -0.25rem light-dark(rgb(30 40 100 / 0.18), rgb(0 0 0 / 0.5));
 	}
 
-	/* On a phone the window keeps a readable size and runs off the panel's edge. */
+	/* On a phone the window keeps a readable size and runs off the edge. */
 	@media (max-width: 44rem) {
-		.panel {
-			padding: 1.5rem 0 1.5rem 1.5rem;
-		}
-
 		img {
-			width: 44rem;
+			width: 48rem;
 			max-width: none;
-		}
-
-		svg {
-			width: 150%;
 		}
 	}
 </style>
