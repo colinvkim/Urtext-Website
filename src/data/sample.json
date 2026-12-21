@@ -1,0 +1,774 @@
+{
+  "allTime" : {
+    "months" : [
+      {
+        "count" : 243,
+        "key" : "theo",
+        "month" : "2022-09"
+      },
+      {
+        "count" : 547,
+        "key" : "theo",
+        "month" : "2022-10"
+      },
+      {
+        "count" : 347,
+        "key" : "theo",
+        "month" : "2022-11"
+      },
+      {
+        "count" : 442,
+        "key" : "theo",
+        "month" : "2022-12"
+      },
+      {
+        "count" : 343,
+        "key" : "theo",
+        "month" : "2023-01"
+      },
+      {
+        "count" : 393,
+        "key" : "theo",
+        "month" : "2023-02"
+      },
+      {
+        "count" : 407,
+        "key" : "theo",
+        "month" : "2023-03"
+      },
+      {
+        "count" : 460,
+        "key" : "theo",
+        "month" : "2023-04"
+      },
+      {
+        "count" : 627,
+        "key" : "theo",
+        "month" : "2023-05"
+      },
+      {
+        "count" : 488,
+        "key" : "theo",
+        "month" : "2023-06"
+      },
+      {
+        "count" : 673,
+        "key" : "sam",
+        "month" : "2023-07"
+      },
+      {
+        "count" : 723,
+        "key" : "sam",
+        "month" : "2023-08"
+      },
+      {
+        "count" : 290,
+        "key" : "sam",
+        "month" : "2023-09"
+      },
+      {
+        "count" : 350,
+        "key" : "theo",
+        "month" : "2023-10"
+      },
+      {
+        "count" : 425,
+        "key" : "theo",
+        "month" : "2023-11"
+      },
+      {
+        "count" : 435,
+        "key" : "theo",
+        "month" : "2023-12"
+      },
+      {
+        "count" : 253,
+        "key" : "sam",
+        "month" : "2024-01"
+      },
+      {
+        "count" : 487,
+        "key" : "sam",
+        "month" : "2024-02"
+      },
+      {
+        "count" : 642,
+        "key" : "sam",
+        "month" : "2024-03"
+      },
+      {
+        "count" : 514,
+        "key" : "sam",
+        "month" : "2024-04"
+      },
+      {
+        "count" : 782,
+        "key" : "sam",
+        "month" : "2024-05"
+      },
+      {
+        "count" : 556,
+        "key" : "sam",
+        "month" : "2024-06"
+      },
+      {
+        "count" : 524,
+        "key" : "sam",
+        "month" : "2024-07"
+      },
+      {
+        "count" : 906,
+        "key" : "sam",
+        "month" : "2024-08"
+      },
+      {
+        "count" : 351,
+        "key" : "theo",
+        "month" : "2024-09"
+      },
+      {
+        "count" : 414,
+        "key" : "sam",
+        "month" : "2024-10"
+      },
+      {
+        "count" : 287,
+        "key" : "sam",
+        "month" : "2024-11"
+      },
+      {
+        "count" : 315,
+        "key" : "theo",
+        "month" : "2024-12"
+      },
+      {
+        "count" : 277,
+        "key" : "theo",
+        "month" : "2025-01"
+      },
+      {
+        "count" : 299,
+        "key" : "sam",
+        "month" : "2025-02"
+      },
+      {
+        "count" : 409,
+        "key" : "sam",
+        "month" : "2025-03"
+      },
+      {
+        "count" : 439,
+        "key" : "maya",
+        "month" : "2025-04"
+      },
+      {
+        "count" : 511,
+        "key" : "maya",
+        "month" : "2025-05"
+      },
+      {
+        "count" : 591,
+        "key" : "maya",
+        "month" : "2025-06"
+      },
+      {
+        "count" : 338,
+        "key" : "maya",
+        "month" : "2025-07"
+      },
+      {
+        "count" : 630,
+        "key" : "maya",
+        "month" : "2025-08"
+      },
+      {
+        "count" : 399,
+        "key" : "maya",
+        "month" : "2025-09"
+      },
+      {
+        "count" : 460,
+        "key" : "maya",
+        "month" : "2025-10"
+      },
+      {
+        "count" : 433,
+        "key" : "maya",
+        "month" : "2025-11"
+      },
+      {
+        "count" : 595,
+        "key" : "maya",
+        "month" : "2025-12"
+      },
+      {
+        "count" : 563,
+        "key" : "maya",
+        "month" : "2026-01"
+      },
+      {
+        "count" : 523,
+        "key" : "maya",
+        "month" : "2026-02"
+      },
+      {
+        "count" : 721,
+        "key" : "maya",
+        "month" : "2026-03"
+      },
+      {
+        "count" : 780,
+        "key" : "maya",
+        "month" : "2026-04"
+      },
+      {
+        "count" : 613,
+        "key" : "maya",
+        "month" : "2026-05"
+      },
+      {
+        "count" : 690,
+        "key" : "jonah",
+        "month" : "2026-06"
+      },
+      {
+        "count" : 521,
+        "key" : "maya",
+        "month" : "2026-07"
+      },
+      {
+        "count" : 789,
+        "key" : "mom",
+        "month" : "2026-08"
+      },
+      {
+        "count" : 664,
+        "key" : "maya",
+        "month" : "2026-09"
+      },
+      {
+        "count" : 838,
+        "key" : "maya",
+        "month" : "2026-10"
+      },
+      {
+        "count" : 655,
+        "key" : "maya",
+        "month" : "2026-11"
+      },
+      {
+        "count" : 325,
+        "key" : "maya",
+        "month" : "2026-12"
+      }
+    ],
+    "total" : 96796
+  },
+  "lake" : {
+    "participants" : [
+      {
+        "count" : 2296,
+        "key" : "dani"
+      },
+      {
+        "count" : 1086,
+        "key" : "you"
+      },
+      {
+        "count" : 955,
+        "key" : "maya"
+      },
+      {
+        "count" : 699,
+        "key" : "priya"
+      },
+      {
+        "count" : 581,
+        "key" : "jonah"
+      },
+      {
+        "count" : 361,
+        "key" : "eli"
+      }
+    ],
+    "total" : 5978
+  },
+  "pages" : {
+    "dani" : {
+      "busiestHour" : "21:00",
+      "myReply" : "11 min",
+      "myReplySeconds" : 638,
+      "sent" : 737,
+      "startedByMe" : 33,
+      "startedByThem" : 120,
+      "streak" : 5,
+      "streakStart" : "2026-03-09",
+      "theirReply" : "2 min",
+      "theirReplySeconds" : 96,
+      "total" : 2054
+    },
+    "jonah" : {
+      "busiestHour" : "22:00",
+      "myReply" : "4 min",
+      "myReplySeconds" : 233,
+      "sent" : 1224,
+      "startedByMe" : 77,
+      "startedByThem" : 102,
+      "streak" : 10,
+      "streakStart" : "2026-06-08",
+      "theirReply" : "7 min",
+      "theirReplySeconds" : 433,
+      "total" : 2456
+    },
+    "maya" : {
+      "busiestHour" : "19:00",
+      "myReply" : "2 min",
+      "myReplySeconds" : 111,
+      "sent" : 3681,
+      "startedByMe" : 153,
+      "startedByThem" : 201,
+      "streak" : 89,
+      "streakStart" : "2026-02-25",
+      "theirReply" : "2 min",
+      "theirReplySeconds" : 132,
+      "total" : 7372
+    },
+    "mom" : {
+      "busiestHour" : "21:00",
+      "myReply" : "22 min",
+      "myReplySeconds" : 1348,
+      "sent" : 1204,
+      "startedByMe" : 72,
+      "startedByThem" : 158,
+      "streak" : 29,
+      "streakStart" : "2026-07-29",
+      "theirReply" : "3 min",
+      "theirReplySeconds" : 206,
+      "total" : 2473
+    },
+    "priya" : {
+      "busiestHour" : "21:00",
+      "myReply" : "3 min",
+      "myReplySeconds" : 193,
+      "sent" : 1179,
+      "startedByMe" : 95,
+      "startedByThem" : 96,
+      "streak" : 6,
+      "streakStart" : "2026-10-17",
+      "theirReply" : "5 min",
+      "theirReplySeconds" : 279,
+      "total" : 2346
+    },
+    "theo" : {
+      "busiestHour" : "21:00",
+      "myReply" : "3 min",
+      "myReplySeconds" : 166,
+      "sent" : 1302,
+      "startedByMe" : 153,
+      "startedByThem" : 44,
+      "streak" : 12,
+      "streakStart" : "2026-05-22",
+      "theirReply" : "48 min",
+      "theirReplySeconds" : 2901,
+      "total" : 2453
+    }
+  },
+  "year" : {
+    "activeDays" : 355,
+    "change" : "Up 31% from Jan 1 – Dec 21, 2025",
+    "drifted" : [
+      {
+        "key" : "sam",
+        "last" : "2026-06-29",
+        "monthly" : 108
+      },
+      {
+        "key" : "noor",
+        "last" : "2026-07-25",
+        "monthly" : 60
+      }
+    ],
+    "emoji" : [
+      {
+        "emoji" : "😂",
+        "sent" : 543,
+        "total" : 1349
+      },
+      {
+        "emoji" : "❤️",
+        "sent" : 354,
+        "total" : 879
+      },
+      {
+        "emoji" : "😭",
+        "sent" : 301,
+        "total" : 737
+      },
+      {
+        "emoji" : "🥲",
+        "sent" : 171,
+        "total" : 433
+      },
+      {
+        "emoji" : "👍",
+        "sent" : 165,
+        "total" : 447
+      },
+      {
+        "emoji" : "🙏",
+        "sent" : 154,
+        "total" : 366
+      },
+      {
+        "emoji" : "🎉",
+        "sent" : 145,
+        "total" : 336
+      },
+      {
+        "emoji" : "😍",
+        "sent" : 125,
+        "total" : 262
+      },
+      {
+        "emoji" : "😅",
+        "sent" : 116,
+        "total" : 258
+      },
+      {
+        "emoji" : "🔥",
+        "sent" : 107,
+        "total" : 270
+      },
+      {
+        "emoji" : "✨",
+        "sent" : 101,
+        "total" : 244
+      },
+      {
+        "emoji" : "👀",
+        "sent" : 92,
+        "total" : 214
+      },
+      {
+        "emoji" : "🥹",
+        "sent" : 80,
+        "total" : 209
+      },
+      {
+        "emoji" : "🫠",
+        "sent" : 74,
+        "total" : 173
+      },
+      {
+        "emoji" : "🫶",
+        "sent" : 71,
+        "total" : 166
+      },
+      {
+        "emoji" : "☕",
+        "sent" : 59,
+        "total" : 178
+      },
+      {
+        "emoji" : "🤞",
+        "sent" : 54,
+        "total" : 105
+      },
+      {
+        "emoji" : "🙃",
+        "sent" : 52,
+        "total" : 100
+      }
+    ],
+    "falling" : [
+      {
+        "change" : -2328,
+        "key" : "sam"
+      },
+      {
+        "change" : -870,
+        "key" : "noor"
+      },
+      {
+        "change" : -309,
+        "key" : "theo"
+      }
+    ],
+    "groups" : [
+      {
+        "name" : "Lake House",
+        "received" : 4892,
+        "sent" : 1086
+      },
+      {
+        "name" : "Family",
+        "received" : 1576,
+        "sent" : 618
+      },
+      {
+        "name" : "Thursday Climbing",
+        "received" : 1087,
+        "sent" : 521
+      },
+      {
+        "name" : "Trivia Night",
+        "received" : 870,
+        "sent" : 306
+      }
+    ],
+    "highlights" : [
+      "June 2026 was your busiest month, with 3,672 messages.",
+      "July 11, 2026 was your busiest day, with 323 messages.",
+      "Your busiest direct chat was with Maya Lindqvist (7,372 messages).",
+      "Lake House was your busiest group, with 5,978 messages.",
+      "You and Maya Lindqvist talked 89 days in a row, starting February 25.",
+      "Dani Okafor replies fastest, usually within 2 min."
+    ],
+    "people" : [
+      {
+        "key" : "maya",
+        "received" : 3691,
+        "sent" : 3681
+      },
+      {
+        "key" : "mom",
+        "received" : 1269,
+        "sent" : 1204
+      },
+      {
+        "key" : "jonah",
+        "received" : 1232,
+        "sent" : 1224
+      },
+      {
+        "key" : "theo",
+        "received" : 1151,
+        "sent" : 1302
+      },
+      {
+        "key" : "priya",
+        "received" : 1167,
+        "sent" : 1179
+      },
+      {
+        "key" : "dani",
+        "received" : 1317,
+        "sent" : 737
+      },
+      {
+        "key" : "ben",
+        "received" : 307,
+        "sent" : 294
+      },
+      {
+        "key" : "eli",
+        "received" : 299,
+        "sent" : 265
+      }
+    ],
+    "perActiveDay" : "94",
+    "period" : "Jan 1 – Dec 21, 2026",
+    "periodDays" : 355,
+    "punchcard" : [
+      [
+        196,
+        69,
+        37,
+        12,
+        7,
+        16,
+        76,
+        41,
+        220,
+        108,
+        157,
+        107,
+        296,
+        256,
+        177,
+        163,
+        236,
+        166,
+        264,
+        519,
+        567,
+        552,
+        432,
+        359
+      ],
+      [
+        157,
+        75,
+        29,
+        8,
+        8,
+        2,
+        42,
+        124,
+        204,
+        157,
+        173,
+        80,
+        181,
+        169,
+        136,
+        103,
+        117,
+        187,
+        268,
+        359,
+        433,
+        474,
+        486,
+        360
+      ],
+      [
+        121,
+        66,
+        25,
+        21,
+        15,
+        37,
+        26,
+        81,
+        215,
+        199,
+        99,
+        107,
+        170,
+        145,
+        119,
+        136,
+        163,
+        280,
+        269,
+        441,
+        354,
+        443,
+        519,
+        297
+      ],
+      [
+        82,
+        70,
+        17,
+        16,
+        5,
+        14,
+        32,
+        29,
+        109,
+        141,
+        100,
+        65,
+        130,
+        120,
+        152,
+        105,
+        108,
+        107,
+        189,
+        274,
+        470,
+        688,
+        627,
+        410
+      ],
+      [
+        113,
+        41,
+        14,
+        33,
+        11,
+        9,
+        16,
+        128,
+        254,
+        264,
+        226,
+        155,
+        209,
+        215,
+        154,
+        150,
+        146,
+        192,
+        252,
+        433,
+        548,
+        584,
+        540,
+        350
+      ],
+      [
+        197,
+        139,
+        72,
+        23,
+        28,
+        16,
+        19,
+        33,
+        108,
+        304,
+        285,
+        296,
+        280,
+        266,
+        323,
+        231,
+        291,
+        406,
+        485,
+        379,
+        514,
+        368,
+        283,
+        289
+      ],
+      [
+        234,
+        136,
+        50,
+        23,
+        7,
+        5,
+        39,
+        82,
+        116,
+        103,
+        217,
+        307,
+        300,
+        313,
+        261,
+        242,
+        247,
+        280,
+        301,
+        344,
+        331,
+        315,
+        349,
+        320
+      ]
+    ],
+    "received" : 19937,
+    "rising" : [
+      {
+        "change" : 2463,
+        "key" : "maya"
+      },
+      {
+        "change" : 1506,
+        "key" : "jonah"
+      },
+      {
+        "change" : 1032,
+        "key" : "dani"
+      }
+    ],
+    "sent" : 13430,
+    "total" : 33367
+  }
+}

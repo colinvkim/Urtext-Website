@@ -1,0 +1,36 @@
+---
+import { person } from '../data/people';
+
+interface Props {
+	who: string;
+}
+const { who } = Astro.props;
+const { art, from, to } = person(who);
+const isMonogram = /^[A-Z]+$/.test(art);
+---
+
+<span class:list={['avatar', { isMonogram }]} style={`--from:${from};--to:${to}`} aria-hidden="true">{art}</span>
+
+<style>
+	.avatar {
+		container-type: size;
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: var(--size, 2rem);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: linear-gradient(var(--from), var(--to));
+		color: #fff;
+		font-size: calc(var(--size, 2rem) * 0.56);
+		line-height: 1;
+		user-select: none;
+	}
+
+	.isMonogram {
+		font-family: ui-rounded, 'SF Pro Rounded', var(--sans);
+		font-size: calc(var(--size, 2rem) * 0.4);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+</style>
