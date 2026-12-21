@@ -1,0 +1,172 @@
+---
+/** A working word count over the short thread beside it. */
+import { tally } from '../scripts/tally';
+import { countWord, describe } from '../scripts/words';
+
+const thread: [from: 'you' | 'maya', text: string][] = [
+	['maya', 'the lake house has a canoe'],
+	['you', 'Haha absolutely not'],
+	['maya', 'haha why'],
+	['you', 'I sank the last canoe'],
+	['maya', 'haha HAHA I forgot about that'],
+	['you', 'ok but I’m bringing snacks'],
+	['maya', 'snacks yes, canoe also yes'],
+	['you', 'haha ok fine'],
+];
+
+const { mine, theirs, matching } = countWord(
+	'haha',
+	thread.map(([from, text]) => ({ text, mine: from === 'you' })),
+);
+const initial = describe('haha', { mine, theirs, matching });
+---
+
+<div class="words">
+	<ol class="arrive">
+		{
+			thread.map(([from, text], index) => (
+				<li class:list={[from, { last: thread[index + 1]?.[0] !== from }]}>
+					<span class="sr-only">{from === 'you' ? 'You: ' : 'Maya: '}</span>
+					<p class:list={['bubble', { sent: from === 'you', tail: true }]} data-text={from}>{text}</p>
+				</li>
+			))
+		}
+	</ol>
+
+	<form class="bubble card tail arrive">
+		<label for="word">Word count</label>
+		<div class="field">
+			<input id="word" name="word" value="haha" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" enterkeyhint="done" />
+		</div>
+		<div class="tally draw" style="--pace:70ms" aria-hidden="true" data-tally set:html={tally(mine + theirs)} />
+		<p class="result" role="status" data-result>{initial.result}</p>
+		<p class="label" data-split>{initial.split}</p>
+	</form>
+</div>
+
+<script>
+	import { tally } from '../scripts/tally';
+	import { countWord, describe, oneWord, ranges } from '../scripts/words';
+
+	for (const root of document.querySelectorAll('.words')) {
+		const input = root.querySelector('input')!;
+		const marks = root.querySelector<HTMLElement>('[data-tally]')!;
+		const result = root.querySelector('[data-result]')!;
+		const split = root.querySelector('[data-split]')!;
+		const messages = [...root.querySelectorAll<HTMLElement>('[data-text]')].map((element) => ({
+			element,
+			text: element.textContent!,
+			mine: element.dataset.text === 'you',
+		}));
+
+		const update = () => {
+			const word = oneWord(input.value);
+			const counted = countWord(word, messages);
+			const text = describe(word, counted);
+			marks.innerHTML = tally(counted.mine + counted.theirs);
+			result.textContent = text.result;
+			split.textContent = text.split;
+
+			for (const { element, text } of messages) {
+				let end = 0;
+				const parts: (string | Node)[] = [];
+				for (const [from, to] of word ? ranges(word, text) : []) {
+					const mark = document.createElement('mark');
+					mark.textContent = text.slice(from, to);
+					parts.push(text.slice(end, from), mark);
+					end = to;
+				}
+				element.replaceChildren(...parts, text.slice(end));
+			}
+		};
+
+		input.addEventListener('input', update);
+		root.querySelector('form')!.addEventListener('submit', (event) => event.preventDefault());
+		update();
+	}
+</script>
+
+<style>
+	.words {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: end;
+		gap: clamp(1.5rem, 5vw, 4rem);
+		width: 100%;
+	}
+
+	form {
+		order: -1;
+		width: 100%;
+	}
+
+	form > label {
+		font-size: 1.0625rem;
+		font-weight: 600;
+	}
+
+	.field {
+		margin-top: 0.75rem;
+	}
+
+	input {
+		width: 100%;
+		padding: 0.55rem 0.9rem;
+		border: 1px solid var(--line);
+		border-radius: 0.9rem;
+		background: var(--well);
+		font-size: clamp(1.75rem, 5vw, 2.75rem);
+		font-weight: 600;
+		letter-spacing: -0.015em;
+	}
+
+	.tally {
+		align-content: center;
+		min-height: 5.5rem;
+		margin: 1.5rem 0 1rem;
+		font-size: 5.5rem;
+	}
+
+	.result {
+		font-size: 1.1875rem;
+		font-weight: 500;
+		text-wrap: balance;
+	}
+
+	ol {
+		display: grid;
+		gap: 0.3rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	li .bubble {
+		--r: 1.2rem;
+		padding: 0.45rem 0.95rem 0.5rem;
+		font-size: 1.0625rem;
+		line-height: 1.35;
+	}
+
+	li .tail {
+		margin-bottom: 0.6rem;
+	}
+
+	/* Added by the script, so out of reach of scoped styles. */
+	.words :global(mark) {
+		margin: 0 -0.1em;
+		padding: 0.05em 0.1em;
+		border-radius: 0.28em;
+		background: #ffd84d;
+		color: #10141c;
+	}
+
+	@media (max-width: 52rem) {
+		.words {
+			grid-template-columns: 1fr;
+		}
+
+		form {
+			order: 1;
+		}
+	}
+</style>
