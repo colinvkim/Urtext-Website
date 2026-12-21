@@ -1,0 +1,134 @@
+---
+/** Messages by weekday and hour. */
+import sample from '../data/sample.json';
+
+const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const cells = sample.year.punchcard;
+const most = Math.max(...cells.flat());
+const hour = (value: number) => `${value % 12 || 12} ${value < 12 ? 'AM' : 'PM'}`;
+---
+
+<figure class="bubble card tail arrive punchcard">
+	<div
+		class="grid"
+		role="img"
+		aria-label="Messages by weekday and hour. Evenings are busiest, and Thursday at 9 PM is the peak. The hours from 2 to 6 AM are nearly empty."
+	>
+		{
+			days.map((day, row) => (
+				<>
+					<span class="day">{day.slice(0, 3)}</span>
+					{cells[row].map((value, column) => (
+						<i
+							style={`--heat:${Math.round(8 + 92 * (value / most))}%`}
+							class:list={{ peak: value === most }}
+							data-label={`${day}, ${hour(column)}`}
+							data-count={value}
+						/>
+					))}
+				</>
+			))
+		}
+		<span></span>
+		{[0, 6, 12, 18].map((value) => <span class="hour">{hour(value)}</span>)}
+	</div>
+	<figcaption>
+		<span data-label>Thursday, 9 PM</span>
+		<span><b class="count" data-count>{most}</b> messages</span>
+	</figcaption>
+</figure>
+
+<script>
+	for (const card of document.querySelectorAll('.punchcard')) {
+		const label = card.querySelector('figcaption [data-label]')!;
+		const count = card.querySelector('figcaption [data-count]')!;
+		const peak = card.querySelector<HTMLElement>('.peak')!;
+		let shown = peak;
+
+		const show = (cell: HTMLElement) => {
+			shown.classList.remove('shown');
+			shown = cell;
+			shown.classList.add('shown');
+			label.textContent = cell.dataset.label!;
+			count.textContent = Number(cell.dataset.count).toLocaleString('en-US');
+		};
+		show(peak);
+
+		const grid = card.querySelector('.grid')!;
+		grid.addEventListener('pointerover', (event) => {
+			const cell = (event.target as Element).closest<HTMLElement>('i');
+			if (cell) show(cell);
+		});
+		grid.addEventListener('pointerleave', () => show(peak));
+	}
+</script>
+
+<style>
+	figure {
+		width: 100%;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: 3rem repeat(24, minmax(0, 1fr));
+		gap: clamp(2px, 0.4vw, 5px);
+	}
+
+	.day,
+	.hour {
+		align-self: center;
+		color: var(--muted);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		white-space: nowrap;
+	}
+
+	.hour {
+		grid-column: span 6;
+		padding-top: 0.35rem;
+	}
+
+	i {
+		aspect-ratio: 1;
+		border-radius: 26%;
+		background: color-mix(in srgb, var(--tint) var(--heat), var(--track));
+	}
+
+	i.shown {
+		outline: 2px solid var(--ink);
+		outline-offset: 1px;
+	}
+
+	figcaption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0 1.5rem;
+		margin-top: 1.25rem;
+		font-size: 1.1875rem;
+		font-weight: 500;
+	}
+
+	figcaption span:last-child {
+		color: var(--muted);
+		font-weight: 400;
+	}
+
+	figcaption b {
+		margin-right: 0.1em;
+		color: var(--ink);
+		font-size: 2.75rem;
+	}
+
+	@media (max-width: 40rem) {
+		.grid {
+			grid-template-columns: 2.1rem repeat(24, minmax(0, 1fr));
+		}
+
+		.day,
+		.hour {
+			font-size: 0.6875rem;
+		}
+	}
+</style>

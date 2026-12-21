@@ -1,0 +1,109 @@
+---
+/** Who writes in a group. Each bar is a bubble as long as that person's share of the loudest. */
+import sample from '../data/sample.json';
+import { count, person } from '../data/people';
+import Avatar from './Avatar.astro';
+
+const { participants } = sample.lake;
+const most = participants[0].count;
+---
+
+<ol class="bubble card tail arrive">
+	{
+		participants.map(({ key, count: total }) => (
+			<li class:list={{ me: key === 'you' }}>
+				<span class="who">
+					{key === 'you' ? <span class="you" aria-hidden="true">ME</span> : <Avatar who={key} />}
+					{key === 'you' ? 'You' : person(key).name}
+				</span>
+				<span class="bar" style={`--length:${((total / most) * 100).toFixed(1)}%`} />
+				<span class="count">{count(total)}</span>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	ol {
+		display: grid;
+		gap: 0.6rem;
+		width: 58rem;
+		list-style: none;
+	}
+
+	li {
+		--size: 2.25rem;
+		display: grid;
+		grid-template-columns: 7.5rem 1fr 5rem;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.who {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		font-size: 1.0625rem;
+		font-weight: 500;
+	}
+
+	.you {
+		display: grid;
+		place-items: center;
+		width: var(--size);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: var(--blue);
+		color: #fff;
+		font: 600 calc(var(--size) * 0.36) / 1 ui-rounded, 'SF Pro Rounded', var(--sans);
+	}
+
+	.bar {
+		width: var(--length);
+		height: 2.25rem;
+		border-radius: 1.125rem;
+		background: var(--tint-soft);
+	}
+
+	.me .bar {
+		background: var(--tint);
+	}
+
+	.count {
+		font-size: 1.75rem;
+		text-align: right;
+	}
+
+	@media (max-width: 40rem) {
+		li {
+			grid-template-columns: 1fr auto;
+			gap: 0.35rem 0.75rem;
+		}
+
+		.who {
+			--size: 1.75rem;
+		}
+
+		.bar {
+			grid-row: 2;
+			grid-column: 1 / -1;
+			height: 1rem;
+		}
+
+		.count {
+			font-size: 1.5rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .here .bar {
+			animation: grow 0.8s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+		}
+	}
+
+	@keyframes grow {
+		from {
+			width: 2.25rem;
+		}
+	}
+</style>

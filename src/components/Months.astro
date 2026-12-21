@@ -1,0 +1,149 @@
+---
+/** Everyone's months at the top: one row per year, one circle per month, sized by that month's count. */
+import sample from '../data/sample.json';
+import { count, person } from '../data/people';
+import Avatar from './Avatar.astro';
+
+const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const leaders = new Map(sample.allTime.months.map((month) => [month.month, month]));
+const most = Math.max(...sample.allTime.months.map((month) => month.count));
+const years = [...new Set(sample.allTime.months.map((month) => month.month.slice(0, 4)))];
+const wins = Map.groupBy(sample.allTime.months, (month) => month.key);
+const ranking = [...wins].sort((a, b) => b[1].length - a[1].length);
+const leader = (year: string, index: number) => leaders.get(`${year}-${String(index + 1).padStart(2, '0')}`);
+---
+
+<div class="bubble card tail arrive months">
+	<table>
+		<caption class="sr-only">The person with the most direct messages each month</caption>
+		<thead>
+			<tr>
+				<td></td>
+				{names.map((name) => <th scope="col"><abbr title={name}>{name[0]}<span>{name.slice(1, 3)}</span></abbr></th>)}
+			</tr>
+		</thead>
+		<tbody>
+			{
+				years.map((year) => (
+					<tr>
+						<th scope="row">{year}</th>
+						{names.map((name, index) => {
+							const month = leader(year, index);
+							if (!month) return <td />;
+							const { name: who } = person(month.key);
+							return (
+								<td title={`${name} ${year}: ${who}, ${count(month.count)} messages`}>
+									<span class="disc" style={`--scale:${Math.sqrt(month.count / most).toFixed(3)}`}>
+										<Avatar who={month.key} />
+									</span>
+									<span class="sr-only">
+										{who}, {count(month.count)} messages
+									</span>
+								</td>
+							);
+						})}
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+	<ul>
+		{
+			ranking.map(([key, months]) => (
+				<li>
+					<Avatar who={key} />
+					{person(key).name}
+					<span>
+						{months.length} {months.length === 1 ? 'month' : 'months'}
+					</span>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<style>
+	.months {
+		width: 100%;
+	}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+	}
+
+	th,
+	thead td {
+		padding: 0 0 0.6rem;
+		color: var(--muted);
+		font-size: 0.8125rem;
+		font-weight: 500;
+	}
+
+	thead td {
+		width: 3.75rem;
+	}
+
+	abbr {
+		text-decoration: none;
+	}
+
+	tbody th {
+		padding: 0;
+		font-family: var(--count);
+		font-size: 1.25rem;
+		font-weight: 400;
+		text-align: left;
+		color: var(--ink);
+	}
+
+	tbody td {
+		padding: 0.1rem 0;
+		text-align: center;
+	}
+
+	.disc {
+		--size: calc(var(--scale) * clamp(1.5rem, 5.6vw, 3.9rem));
+		display: grid;
+		place-items: center;
+		height: clamp(1.6rem, 5.8vw, 4.1rem);
+	}
+
+	ul {
+		--size: 1.6rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem 1.75rem;
+		margin-top: 1.5rem;
+		padding: 1.25rem 0 0;
+		border-top: 1px solid var(--line);
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-weight: 500;
+	}
+
+	li span:last-child {
+		color: var(--muted);
+		font-weight: 400;
+	}
+
+	@media (max-width: 40rem) {
+		thead td {
+			width: 2.6rem;
+		}
+
+		thead span {
+			display: none;
+		}
+
+		tbody th {
+			font-size: 1rem;
+		}
+	}
+</style>

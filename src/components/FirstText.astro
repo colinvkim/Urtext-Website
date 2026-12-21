@@ -1,0 +1,189 @@
+---
+/** Who starts conversations and how fast each side replies, for a few people. */
+import sample from '../data/sample.json';
+import { person } from '../data/people';
+import Avatar from './Avatar.astro';
+
+const rows = (['theo', 'mom', 'dani', 'maya', 'priya'] as const).map((key) => {
+	const page = sample.pages[key];
+	const { name } = person(key);
+	const share = Math.round((page.startedByMe / (page.startedByMe + page.startedByThem)) * 100);
+	const line =
+		share >= 60 ? `With ${name}, yes.` : share <= 40 ? `With ${name}, no.` : share === 50 ? `With ${name}, it’s even.` : `With ${name}, it’s close.`;
+	return { key, name, share, line, mine: page.myReply, theirs: page.theirReply };
+});
+const [first] = rows;
+---
+
+<div class="first" data-rows={JSON.stringify(rows)}>
+	<p class="bubble say arrive"><output data-line>{first.line}</output></p>
+	<div class="bubble card tail arrive">
+		<fieldset>
+			<legend class="sr-only">Person</legend>
+			{
+				rows.map(({ key, name }, index) => (
+					<label>
+						<input type="radio" name="person" value={key} checked={index === 0} />
+						<Avatar who={key} />
+						{name}
+					</label>
+				))
+			}
+		</fieldset>
+
+		<p class="label">Who starts conversations</p>
+		<div class="ends">
+			<span>You <b data-share>{first.share}%</b></span>
+			<span class="them"><i data-name>{first.name}</i> <b data-rest>{100 - first.share}%</b></span>
+		</div>
+		<div class="bar" style={`--share:${first.share}%`} data-bar><i></i><i></i></div>
+
+		<dl>
+			<div>
+				<dt class="label">Your median reply time</dt>
+				<dd class="count" data-mine>{first.mine}</dd>
+			</div>
+			<div>
+				<dt class="label"><i data-name>{first.name}</i>’s median reply time</dt>
+				<dd class="count" data-theirs>{first.theirs}</dd>
+			</div>
+		</dl>
+	</div>
+</div>
+
+<script>
+	interface Row {
+		key: string;
+		name: string;
+		share: number;
+		line: string;
+		mine: string;
+		theirs: string;
+	}
+
+	for (const root of document.querySelectorAll<HTMLElement>('.first')) {
+		const rows: Row[] = JSON.parse(root.dataset.rows!);
+		const set = (hook: string, text: string) =>
+			root.querySelectorAll(`[data-${hook}]`).forEach((element) => (element.textContent = text));
+
+		root.addEventListener('change', (event) => {
+			const row = rows.find(({ key }) => key === (event.target as HTMLInputElement).value);
+			if (!row) return;
+			set('line', row.line);
+			set('name', row.name);
+			set('share', `${row.share}%`);
+			set('rest', `${100 - row.share}%`);
+			set('mine', row.mine);
+			set('theirs', row.theirs);
+			root.querySelector<HTMLElement>('[data-bar]')!.style.setProperty('--share', `${row.share}%`);
+		});
+	}
+</script>
+
+<style>
+	.first {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+		gap: 0.5rem;
+		width: 100%;
+	}
+
+	.card {
+		width: 46rem;
+	}
+
+	fieldset {
+		--size: 2rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0 0 1.75rem;
+		padding: 0;
+		border: 0;
+	}
+
+	fieldset label {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.3rem 0.95rem 0.3rem 0.3rem;
+		border-radius: 99rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition: background-color 0.15s;
+	}
+
+	fieldset label:hover {
+		background: var(--track);
+	}
+
+	fieldset label:has(:checked) {
+		background: var(--well);
+		box-shadow: 0 1px 3px rgb(16 24 40 / 0.14);
+	}
+
+	fieldset label:has(:focus-visible) {
+		outline: 3px solid color-mix(in srgb, var(--tint) 70%, transparent);
+		outline-offset: 2px;
+	}
+
+	input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	i {
+		font-style: normal;
+	}
+
+	.ends {
+		display: flex;
+		justify-content: space-between;
+		margin: 0.35rem 0 0.6rem;
+		font-size: 1.1875rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.ends b {
+		font-weight: 600;
+	}
+
+	.them {
+		color: var(--muted);
+	}
+
+	.bar {
+		display: grid;
+		grid-template-columns: var(--share) 1fr;
+		gap: 3px;
+		height: 1.125rem;
+		transition: grid-template-columns 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.bar i {
+		border-radius: 99rem;
+		background: var(--tint);
+	}
+
+	.bar i + i {
+		background: var(--tint-soft);
+	}
+
+	dl {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+		margin-top: 2rem;
+	}
+
+	dd {
+		margin-top: 0.85rem;
+		font-size: clamp(2.75rem, 9vw, 5rem);
+		letter-spacing: -0.035em;
+	}
+</style>
