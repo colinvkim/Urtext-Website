@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base
+	title="Privacy · Urtext"
+	description="Urtext processes your messages and contacts locally on your Mac. It has no analytics, and it connects to the internet only for app updates."
+>
+	<article class="wrap">
+		<h1>Privacy</h1>
+		<p class="intro">
+			Urtext processes your messages and contacts locally on your Mac. It has no analytics, and it connects to the internet
+			only for app updates.
+		</p>
+		<ul>
+			<li>Urtext can’t change, send, or delete your messages.</li>
+			<li>Your statistics aren’t saved. They stay in memory and are gone when you quit the app.</li>
+		</ul>
+		<p><a href={site.privacy}>Read the full privacy details on GitHub</a></p>
+	</article>
+</Base>
+
+<style>
+	article {
+		max-width: 42rem;
+		padding-top: clamp(2.5rem, 7vw, 5rem);
+		font-size: 1.125rem;
+		line-height: 1.6;
+	}
+
+	h1 {
+		font-size: clamp(3rem, 9vw, 5.5rem);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: -0.022em;
+	}
+
+	.intro {
+		font-size: clamp(1.25rem, 1rem + 1.15vw, 1.625rem);
+		line-height: 1.38;
+		text-wrap: pretty;
+	}
+
+	p,
+	ul {
+		margin-top: 1.5rem;
+	}
+
+	ul {
+		display: grid;
+		gap: 0.5rem;
+		padding-left: 1.15em;
+	}
+
+	li::marker {
+		color: var(--tint);
+	}
+</style>
