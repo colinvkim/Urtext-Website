@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/icon.png';
+import { site } from '../site';
+---
+
+<header class="wrap">
+	<a class="home" href="/">
+		<Image src={icon} alt="" width={40} height={40} densities={[1, 2, 3]} loading="eager" />
+		Urtext
+	</a>
+	<nav aria-label="Main">
+		<a href="/privacy">Privacy</a>
+		<a href={site.repo}>GitHub</a>
+		<a class="button small" href={site.download}>Download</a>
+	</nav>
+</header>
+
+<style>
+	header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-block: 1rem;
+	}
+
+	.home {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-left: -0.25rem;
+		color: var(--ink);
+		font-size: 1.1875rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		text-decoration: none;
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(0.9rem, 3vw, 1.75rem);
+	}
+
+	nav a:not(.button) {
+		color: var(--muted);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	nav a:not(.button):hover {
+		color: var(--ink);
+	}
+
+	/* Privacy is in the footer too. */
+	@media (max-width: 22.5rem) {
+		nav a:first-child {
+			display: none;
+		}
+	}
+</style>
