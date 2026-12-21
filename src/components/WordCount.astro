@@ -27,7 +27,7 @@ const initial = describe('haha', { mine, theirs, matching });
 			thread.map(([from, text], index) => (
 				<li class:list={[from, { last: thread[index + 1]?.[0] !== from }]}>
 					<span class="sr-only">{from === 'you' ? 'You: ' : 'Maya: '}</span>
-					<p class:list={['bubble', { sent: from === 'you', tail: true }]} data-text={from}>{text}</p>
+					<p class:list={['bubble', 'say', { sent: from === 'you', tail: true }]} data-text={from}>{text}</p>
 				</li>
 			))
 		}
@@ -141,14 +141,12 @@ const initial = describe('haha', { mine, theirs, matching });
 	}
 
 	li .bubble {
-		--r: 1.2rem;
-		padding: 0.45rem 0.95rem 0.5rem;
-		font-size: 1.0625rem;
-		line-height: 1.35;
+		--r: 1em;
+		font-size: 1.125rem;
 	}
 
-	li .tail {
-		margin-bottom: 0.6rem;
+	li .sent {
+		background-color: var(--blue);
 	}
 
 	/* Added by the script, so out of reach of scoped styles. */

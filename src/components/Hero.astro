@@ -12,7 +12,7 @@ const [top] = sample.year.people;
 ---
 
 <div class="wrap hero">
-	<h1 class="bubble sent tail">Who do I text the&nbsp;most?</h1>
+	<h1 class="bubble sent tail">Who do I text<br />the most?</h1>
 
 	<div class="reply">
 		<div class="bubble tail top">
@@ -52,15 +52,13 @@ const [top] = sample.year.people;
 	}
 
 	h1 {
-		--r: 0.6em;
-		width: 100%;
-		padding: 0.34em 0.5em 0.42em;
-		font-size: clamp(3.25rem, 11.3vw, 9.5rem);
-		font-weight: 600;
-		line-height: 0.98;
-		letter-spacing: -0.022em;
-		text-wrap: balance;
-		background-image: linear-gradient(var(--blue-high), var(--blue) calc(100% - var(--r)));
+		--r: 0.95em;
+		padding: 0.36em 0.62em 0.42em;
+		font-size: min((100vw - 2.5rem) / 6.9, 9rem);
+		font-weight: 500;
+		line-height: 1.06;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
 	}
 
 	.reply {
@@ -68,11 +66,10 @@ const [top] = sample.year.people;
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: start;
 		gap: 2rem clamp(2rem, 5vw, 4rem);
-		margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+		margin-top: clamp(1.75rem, 4.5vw, 4rem);
 	}
 
 	.top {
-		--r: 1.75rem;
 		--size: clamp(3.5rem, 7vw, 4.75rem);
 		display: flex;
 		align-items: center;

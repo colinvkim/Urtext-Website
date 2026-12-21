@@ -10,18 +10,16 @@ const { id } = Astro.props;
 ---
 
 <div class="arrive send">
-	<h2 id={id} class="bubble sent tail shaded"><slot /></h2>
+	<h2 id={id} class="bubble sent tail"><slot /></h2>
 </div>
 
 <style>
 	h2 {
-		--r: 1.09em;
-		width: fit-content;
-		max-width: min(100%, 18em);
-		padding: 0.52em 0.86em 0.58em;
+		--r: 0.98em;
+		padding: 0.38em 0.72em 0.43em;
 		font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.25rem);
-		font-weight: 600;
-		line-height: 1.08;
+		font-weight: 500;
+		line-height: 1.15;
 		letter-spacing: -0.018em;
 		text-wrap: balance;
 		white-space: pre-line;

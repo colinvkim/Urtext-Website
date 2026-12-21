@@ -2,29 +2,28 @@
 :root {
 	color-scheme: light dark;
 
-	--page: light-dark(#ffffff, #0b0d12);
-	--ink: light-dark(#10141c, #f1f3f7);
-	--muted: light-dark(#5b6371, #9ba4b3);
-	--reply: light-dark(#eef0f4, #1c2029);
-	--well: light-dark(#ffffff, #0f1218);
-	--line: light-dark(#dfe3ea, #2b303b);
-	--track: light-dark(#dde2eb, #2a303c);
+	--page: light-dark(#ffffff, #1e1e1e);
+	--ink: light-dark(#121214, #ededef);
+	--muted: light-dark(#5f5f66, #b0b0b6);
+	--reply: light-dark(#e9e9eb, #3b3b3d);
+	--well: light-dark(#ffffff, #1e1e1e);
+	--line: light-dark(#d9d9de, #505055);
+	--track: light-dark(#d6d6db, #525257);
 
-	/* The icon's tally marks, and the top of its background. */
-	--blue: #1766ea;
-	--blue-high: #3a90fb;
-	--tint: light-dark(#1766ea, #4c94ff);
-	--tint-soft: light-dark(#a9c6f7, #2c4f86);
-	--link: light-dark(#1259d4, #6aa7ff);
+	/* The blue of a sent message, and a deeper one that small white text is readable on. */
+	--sent: light-dark(#0088ff, #0091ff);
+	--blue: #0071eb;
+	--tint: light-dark(#0071eb, #0091ff);
+	--tint-soft: light-dark(#a9c6f7, #4a6fa5);
+	--link: light-dark(#0061cc, #6cb6ff);
 
 	--sans: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 	--count: var(--font-count);
 
 	--spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
 
-	/* The tail of the bubble in the app icon, facing each way. */
-	--tail-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='186 476 214 286' width='856' height='1144' preserveAspectRatio='none'%3E%3Cpath d='M200 476C200 666 216 722 186 762C250 758 330 726 400 666V476Z'/%3E%3C/svg%3E");
-	--tail-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='186 476 214 286' width='856' height='1144' preserveAspectRatio='none'%3E%3Cpath d='M386 476C386 666 370 722 400 762C336 758 256 726 186 666V476Z'/%3E%3C/svg%3E");
+	/* A received message's tail, traced from Messages. 100 units are the bubble's corner radius. */
+	--tail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36 -31 80 67' width='800' height='670'%3E%3Cpath d='M37.2-22.2C49.6-12.1 53-5 53 4C53 14 47 20 41.5 26.2C38.5 29.7 41 35.2 45.8 34.5C62 32 80 19 93 8.5C100 3 106 0 115 0V-30Z'/%3E%3C/svg%3E");
 }
 
 *,
@@ -78,7 +77,7 @@ a {
 }
 
 ::selection {
-	background: color-mix(in srgb, var(--blue-high) 35%, transparent);
+	background: color-mix(in srgb, var(--sent) 35%, transparent);
 }
 
 .wrap {
@@ -97,8 +96,9 @@ a {
 
 /* Bubbles -------------------------------------------------------------- */
 
+/* Messages rounds every bubble by half the height of a one-line message, however tall it is. */
 .bubble {
-	--r: 1.5rem;
+	--r: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
 	position: relative;
 	isolation: isolate;
 	width: fit-content;
@@ -107,65 +107,45 @@ a {
 	background-color: var(--reply);
 }
 
-/* The last bubble of a run carries the tail, as in Messages. */
+/* The last bubble of a run carries the tail. */
 .tail {
-	margin-bottom: calc(var(--r) * 0.505);
+	margin-bottom: calc(var(--r) * 0.36);
 }
 
 .tail::after {
 	content: '';
 	position: absolute;
 	z-index: -1;
-	bottom: calc(var(--r) * -0.505);
-	left: calc(var(--r) * -0.0737);
-	width: calc(var(--r) * 1.126);
-	height: calc(var(--r) * 1.505);
+	bottom: calc(var(--r) * -0.36);
+	left: calc(var(--r) * 0.36);
+	width: calc(var(--r) * 0.8);
+	height: calc(var(--r) * 0.67);
 	background-color: inherit;
-	mask: var(--tail-left) 0 0 / 100% 100% no-repeat;
+	mask: var(--tail) 0 0 / 100% 100% no-repeat;
 	pointer-events: none;
 }
 
 .sent {
 	margin-left: auto;
-	background-color: var(--blue);
+	background-color: var(--sent);
 	color: #fff;
 }
 
 .sent.tail::after {
 	left: auto;
-	right: calc(var(--r) * -0.0737);
-	mask-image: var(--tail-right);
-}
-
-/* Messages shades sent bubbles by where they sit in the window. */
-@supports (animation-timeline: view()) {
-	.sent.shaded {
-		/* Not the shorthand: the build would fold the timeline into it, which browsers reject. */
-		animation-name: shade;
-		animation-timing-function: linear;
-		animation-fill-mode: both;
-		animation-timeline: view();
-	}
-}
-
-@keyframes shade {
-	from {
-		background-color: #0f57d6;
-	}
-	to {
-		background-color: var(--blue-high);
-	}
+	right: calc(var(--r) * 0.36);
+	scale: -1 1;
 }
 
 .say {
-	padding: 0.7em 1.1em;
+	max-width: min(100%, 38rem);
+	padding: 0.4em 0.75em;
 	font-size: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
-	line-height: 1.38;
+	line-height: 1.25;
 	text-wrap: pretty;
 }
 
 .card {
-	--r: 1.75rem;
 	padding: clamp(1.25rem, 3vw, 2rem);
 }
 
@@ -203,7 +183,7 @@ a {
 }
 
 .button:hover {
-	background: #0f57d6;
+	background: #0062cc;
 }
 
 .button:active {
