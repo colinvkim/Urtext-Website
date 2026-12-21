@@ -133,6 +133,11 @@ const initial = describe('haha', { mine, theirs, matching });
 		text-wrap: balance;
 	}
 
+	/* Keeps its line when there's nothing to split. */
+	.label {
+		min-height: 1lh;
+	}
+
 	ol {
 		display: grid;
 		gap: 0.3rem;

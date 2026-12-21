@@ -37,7 +37,7 @@ const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ?
 
 /** The app's own wording for a count. */
 export function describe(word: string | null, { mine, theirs, matching }: WordTotals) {
-	if (!word) return { result: 'Type one word.', split: 'Matches whole words, ignoring case.' };
+	if (!word) return { result: 'Type a word from the chat.', split: '' };
 	return {
 		result: `“${word}” appears ${plural(mine + theirs, 'time')} in ${plural(matching, 'message')}.`,
 		split: `You ${mine}, Maya ${theirs}`,
