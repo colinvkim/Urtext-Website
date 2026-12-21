@@ -6,6 +6,7 @@ import sample from '../data/sample.json';
 import { count, person } from '../data/people';
 import { site } from '../site';
 import Avatar from './Avatar.astro';
+import GitHubMark from './GitHubMark.astro';
 import Window from './Window.astro';
 
 const [top] = sample.year.people;
@@ -30,7 +31,10 @@ const [top] = sample.year.people;
 				changed. Your messages never leave your Mac.
 			</p>
 			<div class="actions">
-				<a class="button" href={site.download}><Download size={20} aria-hidden="true" /> Download for Mac</a>
+				<div class="buttons">
+					<a class="button" href={site.download}><Download size={20} aria-hidden="true" /> Download for Mac</a>
+					<a class="button quiet" href={site.repo}><GitHubMark /> GitHub</a>
+				</div>
 				<p class="label">Free and open source.<br />Requires {site.requirement}.</p>
 			</div>
 		</div>
@@ -114,6 +118,12 @@ const [top] = sample.year.people;
 		line-height: 1.35;
 	}
 
+	.buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+
 	.shot {
 		margin-top: clamp(2.25rem, 4vw, 3rem);
 	}
@@ -121,6 +131,18 @@ const [top] = sample.year.people;
 	@media (max-width: 52rem) {
 		.reply {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* Both buttons share one full row on a phone. */
+	@media (max-width: 30rem) {
+		.buttons {
+			width: 100%;
+		}
+
+		.buttons .button {
+			flex-grow: 1;
+			padding-inline: 3.5vw;
 		}
 	}
 
