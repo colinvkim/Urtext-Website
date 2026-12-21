@@ -1,0 +1,29 @@
+---
+/**
+ * A question, sent from the reader's side. It is the heading for the answer that follows.
+ * A line break in a long one lets its bubble hug the text, which wrapping alone can't do.
+ */
+interface Props {
+	id: string;
+}
+const { id } = Astro.props;
+---
+
+<div class="arrive send">
+	<h2 id={id} class="bubble sent tail shaded"><slot /></h2>
+</div>
+
+<style>
+	h2 {
+		--r: 1.09em;
+		width: fit-content;
+		max-width: min(100%, 18em);
+		padding: 0.52em 0.86em 0.58em;
+		font-size: clamp(1.75rem, 1.1rem + 2.7vw, 3.25rem);
+		font-weight: 600;
+		line-height: 1.08;
+		letter-spacing: -0.018em;
+		text-wrap: balance;
+		white-space: pre-line;
+	}
+</style>
