@@ -14,8 +14,8 @@ import GitHubMark from './GitHubMark.astro';
 
 {/* Laid out like the card Messages shows for a link to an app. */}
 <div class="bubble tail arrive app">
-	<Image src={icon} alt="" width={80} height={80} densities={[1, 2, 3]} />
-	<div>
+	<Image src={icon} alt="" width={240} height={240} densities={[1, 2]} />
+	<div class="name">
 		<b>{site.name}</b>
 		<p class="label">Requires {site.requirement}</p>
 	</div>
@@ -39,35 +39,39 @@ import GitHubMark from './GitHubMark.astro';
 	}
 
 	.app {
+		--icon: 15rem;
 		display: grid;
-		grid-template-columns: auto auto auto;
-		align-items: center;
-		gap: 1rem;
-		padding: 1rem;
+		grid-template-columns: auto auto;
+		gap: 1.5rem 2.25rem;
+		padding: 2rem;
 	}
 
 	/* The icon file has a tenth of its width empty on every side. */
 	img {
+		grid-row: span 2;
+		width: var(--icon);
 		max-width: none;
-		margin: -0.5rem;
+		height: auto;
+		margin: calc(var(--icon) * -0.1);
+	}
+
+	.name {
+		align-self: end;
+		text-wrap: balance;
 	}
 
 	.app b {
-		font-size: 1.25rem;
-		line-height: 1.3;
+		display: block;
+		font-size: 3.5rem;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
 	}
 
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
+		align-self: start;
 		gap: 0.5rem;
-		margin-left: 1.5rem;
-	}
-
-	.actions .button {
-		flex: 1 0 auto;
-		min-height: 2.875rem;
-		padding-inline: 1.2rem;
 	}
 
 	.actions .quiet {
@@ -78,17 +82,32 @@ import GitHubMark from './GitHubMark.astro';
 		background: var(--track);
 	}
 
-	@media (max-width: 52rem) {
+	@media (max-width: 44rem) {
 		.app {
+			--icon: 6.25rem;
 			grid-template-columns: auto 1fr;
+			gap: 1rem;
+			padding: 1rem;
+		}
+
+		img {
+			grid-row: auto;
+		}
+
+		.name {
+			align-self: center;
+		}
+
+		.app b {
+			font-size: 1.75rem;
 		}
 
 		.actions {
 			grid-column: 1 / -1;
-			margin-left: 0;
 		}
 
 		.actions .button {
+			flex: 1 0 auto;
 			padding-inline: 0.8rem;
 		}
 	}
