@@ -4,13 +4,14 @@ import Ask from './Ask.astro';
 interface Props {
 	id: string;
 	question: string;
+	sample?: boolean;
 }
-const { id, question } = Astro.props;
+const { id, question, sample } = Astro.props;
 ---
 
 <section class="wrap" aria-labelledby={id}>
 	<Ask id={id}>{question}</Ask>
-	<div class="answer"><slot /></div>
+	<div class="answer" data-nosnippet={sample || undefined}><slot /></div>
 </section>
 
 <style>

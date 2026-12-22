@@ -2,9 +2,9 @@ const repo = 'https://github.com/colinvkim/Urtext';
 
 export const site = {
 	name: 'Urtext',
-	title: 'Urtext: local analytics for your Messages conversations',
+	title: 'Urtext — Local iMessage Analytics for macOS',
 	description:
-		'Urtext is a free Mac app that shows who you text most, who texts first, how fast people reply, and how it all changes over time. Your messages never leave your Mac.',
+		'See who you text most, compare reply times, and find your longest streaks. Urtext analyzes your iMessage history locally on your Mac. Free and open source.',
 	repo,
 	download: `${repo}/releases/latest`,
 	issues: `${repo}/issues/new/choose`,
