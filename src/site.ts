@@ -6,7 +6,7 @@ export const site = {
 	description:
 		'See who you text most, compare reply times, and find your longest streaks. Urtext analyzes your iMessage history locally on your Mac. Free and open source.',
 	repo,
-	download: `${repo}/releases/latest`,
+	download: `${repo}/releases/latest/download/Urtext.zip`,
 	issues: `${repo}/issues/new/choose`,
 	privacy: `${repo}/blob/main/Docs/Privacy.md`,
 	requirement: 'macOS Tahoe 26 or later',
